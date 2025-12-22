@@ -1,38 +1,24 @@
-import React from "react";
+import { useEffect, useState } from "react";
+
+interface Service {
+  id: number;
+  title: string;
+  image: string;
+}
 
 function Services() {
-  const services = [
-    {
-      id: 1,
-      title: "Physical Fitness",
-      image: "/images/imeg1.jpg",
-    },
-    {
-      id: 2,
-      title: "Weight Gain",
-      image: "/images/imeg2.jpg",
-    },
-    {
-      id: 3,
-      title: "Strength Training",
-      image: "/images/imeg3.jpg",
-    },
-    {
-      id: 4,
-      title: "Fat Lose",
-      image: "/images/imeg4.jpg",
-    },
-    {
-      id: 5,
-      title: "Weight Lifting",
-      image: "/images/imeg5.jpg",
-    },
-    {
-      id: 6,
-      title: "Running",
-      image: "/images/imeg6.jpg",
-    },
-  ];
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/services.json")
+      .then((res) => res.json())
+      .then((data: Service[]) => {
+        setServices(data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
 
   return (
     <section className="Services">
@@ -40,14 +26,18 @@ function Services() {
         Our <span>Services</span>
       </h2>
 
-      <div className="Services-content">
-        {services.map((service) => (
-          <div className="row" key={service.id}>
-            <img src={service.image} alt={service.title} />
-            <h4>{service.title}</h4>
-          </div>
-        ))}
-      </div>
+      {loading ? (
+        <p style={{ textAlign: "center", fontSize: "2rem" }}>Loading...</p>
+      ) : (
+        <div className="Services-content">
+          {services.map((service) => (
+            <div className="row" key={service.id}>
+              <img src={service.image} alt={service.title} />
+              <h4>{service.title}</h4>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

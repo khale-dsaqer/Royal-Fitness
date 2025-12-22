@@ -6,7 +6,7 @@ import Services from "./components/Servisces";
 import About from "./components/About";
 import Pricing from "./components/Pricing";
 import Review from "./components/Review";
-
+import Register  from "./components/Register";
 function App() {
   return (
     <Routes>
@@ -23,7 +23,7 @@ function App() {
           </>
         }
       />
-
+<Route path="/register" element={<Register />} />
       <Route
         path="/services"
         element={

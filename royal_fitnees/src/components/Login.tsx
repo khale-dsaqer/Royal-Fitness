@@ -82,9 +82,12 @@ function Login() {
             Login
           </button>
 
-          <p className="switch">
-            Don’t have an account? <span>Register</span>
-          </p>
+         <p className="switch">
+  Don’t have an account?{" "}
+  <span style={{ cursor: "pointer" }} onClick={() => navigate("/register")}>
+    Register
+  </span>
+</p>
         </div>
       </div>
     </section>
