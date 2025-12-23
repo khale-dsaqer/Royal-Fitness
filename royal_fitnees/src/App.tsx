@@ -8,7 +8,7 @@ import Pricing from "./components/Pricing";
 import Review from "./components/Review";
 import Register  from "./components/Register";
 import JoinUs from "./components/JoinUs";
-function App() {
+export default function App() {
   return (
     <Routes>
       {/* 👈 أول صفحة: Login */}
@@ -78,6 +78,3 @@ function App() {
     </Routes>
   );
 }
-
-
-export default App;
