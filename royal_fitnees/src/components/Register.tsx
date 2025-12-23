@@ -1,23 +1,31 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+/* ===== Interface ===== */
+interface User {
+  fullName: string;
+  email: string;
+  password: string;
+  createdAt: string;
+}
+
 function Register() {
   const passwordRef = useRef<HTMLInputElement | null>(null);
   const confirmRef = useRef<HTMLInputElement | null>(null);
   const navigate = useNavigate();
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
+  const [fullName, setFullName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
 
   const handleRegister = () => {
     if (
-      fullName.trim() === "" ||
-      email.trim() === "" ||
-      password.trim() === "" ||
-      confirmPassword.trim() === ""
+      !fullName.trim() ||
+      !email.trim() ||
+      !password.trim() ||
+      !confirmPassword.trim()
     ) {
       setError("⚠️ Please fill in all fields");
       return;
@@ -38,29 +46,31 @@ function Register() {
       return;
     }
 
-    // ✅ Save locally (Mock Register)
+    /* ===== Local Storage (Mock Register) ===== */
     const usersRaw = localStorage.getItem("users");
-    const users = usersRaw ? JSON.parse(usersRaw) : [];
+    const users: User[] = usersRaw ? JSON.parse(usersRaw) : [];
 
     const alreadyExists = users.some(
-      (u: any) => u.email?.toLowerCase() === email.toLowerCase()
+      (u) => u.email.toLowerCase() === email.toLowerCase()
     );
+
     if (alreadyExists) {
       setError("❌ This email is already registered");
       return;
     }
 
-    users.push({
+    const newUser: User = {
       fullName,
       email,
-      password, // (جامعيًا Mock فقط) - لا تستخدمها بحياة حقيقية
+      password, // ⚠️ Mock only (not for real apps)
       createdAt: new Date().toISOString(),
-    });
+    };
 
+    users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
     setError("");
-    navigate("/", { replace: true }); // يرجع على Login
+    navigate("/", { replace: true });
   };
 
   return (
@@ -74,7 +84,6 @@ function Register() {
           </h1>
           <p>Create your account and start your journey.</p>
 
-          {/* المطلوب منك حرفيًا */}
           <p style={{ marginTop: "2rem" }}>Welcome to the website name</p>
           <p>Log in</p>
         </div>
@@ -93,8 +102,10 @@ function Register() {
               onChange={(e) => setFullName(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  // move to email
-                  (e.currentTarget.parentElement?.children[1] as HTMLElement)?.focus?.();
+                  (
+                    e.currentTarget.parentElement
+                      ?.children[1] as HTMLInputElement
+                  )?.focus();
                 }
               }}
             />
@@ -106,7 +117,9 @@ function Register() {
               value={email}
               onChange={(e) => {
                 const value = e.target.value;
-                if (/^[A-Za-z0-9@._-]*$/.test(value)) setEmail(value);
+                if (/^[A-Za-z0-9@._-]*$/.test(value)) {
+                  setEmail(value);
+                }
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") passwordRef.current?.focus();

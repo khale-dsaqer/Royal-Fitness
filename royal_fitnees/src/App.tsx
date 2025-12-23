@@ -7,6 +7,7 @@ import About from "./components/About";
 import Pricing from "./components/Pricing";
 import Review from "./components/Review";
 import Register  from "./components/Register";
+import JoinUs from "./components/JoinUs";
 function App() {
   return (
     <Routes>
@@ -63,6 +64,17 @@ function App() {
           </>
         }
       />
+
+        <Route
+        path="/join-us"
+        element={
+          <>
+            <Navbar />
+            <JoinUs />
+          </>
+        }
+      />
+
     </Routes>
   );
 }
