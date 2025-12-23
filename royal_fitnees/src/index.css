@@ -1,4 +1,4 @@
-* {
+*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -261,7 +261,7 @@ span {
 }
 .Services-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, auto));
+  grid-template-columns: repeat(3, 1fr);
   align-items: center;
   gap: 2.3rem;
   margin-top: 4.1rem;
@@ -398,7 +398,25 @@ span {
   }
 
 }
+@media (min-width: 1200px) {
+  .Services-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
+/* لابتوب */
+@media (max-width: 1199px) {
+  .Services-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+  .Services-content {
+    grid-template-columns: 1fr;
+  }
+}
 
 .about {
     display: flex;
