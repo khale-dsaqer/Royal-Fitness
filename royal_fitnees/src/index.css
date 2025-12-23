@@ -736,3 +736,62 @@ span {
 .modal-actions .no {
   background-color: #ccc;
 }
+
+
+/* ==================== MY PAGES ONLY - RESPONSIVE (About, Pricing, Join Us) ==================== */
+
+@media (max-width: 991px) {
+  .about {
+    flex-direction: column;
+  }
+
+  .about-img {
+    max-width: 100%;
+  }
+
+  .about-img img {
+    margin-left: 0;
+    border-radius: 1.5rem;
+  }
+
+  .about-content {
+    max-width: 100%;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .about-content .heading {
+    margin-top: 2rem;
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 786px) {
+  .about-img {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .about-content .heading {
+    font-size: 4rem;
+  }
+  
+  .box {
+    margin: 0 auto;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 450px) {
+  .about-content .heading {
+    font-size: 3.5rem;
+  }
+  
+  .plans .heading {
+    font-size: 4rem;
+  }
+  
+  .about-content p {
+    font-size: 1.4rem;
+  }
+}
