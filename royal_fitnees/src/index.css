@@ -295,7 +295,109 @@ span {
   cursor: pointer;
 }
 
+@media (max-width: 768px) {
 
+  html {
+    font-size: 55%;
+  }
+
+  
+  header {
+    padding: 1.5rem 5%;
+    backdrop-filter: none;
+    background: rgba(0,0,0,0.85);
+  }
+
+  .navbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .navbar a {
+    margin-left: 0;
+    font-size: 1.6rem;
+  }
+
+ 
+  .login-content {
+    padding: 0 5%;
+    gap: 4rem;
+  }
+
+  .login-text h1 {
+    font-size: 4rem;
+  }
+
+  .login-box {
+    width: 100%;
+  }
+
+  
+  .home {
+    flex-direction: column;
+    padding: 18rem 5% 8rem;
+    text-align: center;
+  }
+
+  .home-img img {
+    width: 80vw;
+    z-index: 2;
+    position: relative;
+  }
+
+  .home-img::before {
+    display: none;
+  }
+
+ 
+  .Services-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .plans-content {
+    grid-template-columns: 1fr;
+  }
+
+  
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 1024px) {
+
+  html {
+    font-size: 58%;
+  }
+
+
+  header {
+    padding: 2rem 6%;
+  }
+
+  
+  .home {
+    padding: 20rem 6%;
+  }
+
+  .home-img img {
+    width: 55vw;
+  }
+
+  .home-img::before {
+    display: none;
+  }
+
+  
+  .Services-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
 
 
 .about {
