@@ -18,7 +18,7 @@ const reviews: ReviewItem[] = [
     name: "Draven",
     image:
       "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg",
-    rating: 4, // 👈 فقط 4 نجوم
+    rating: 4, 
     text:
       "The staff is fantastic and very professional. You also care about the well-being of your clients.",
   },

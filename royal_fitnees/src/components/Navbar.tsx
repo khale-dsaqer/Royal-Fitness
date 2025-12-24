@@ -1,3 +1,4 @@
+import ExitModal from "./ExitModal";
 import { Link } from "react-router-dom";
 
 function Navbar() {
@@ -12,7 +13,16 @@ function Navbar() {
         <Link to="/services">Services</Link>
         <Link to="/about">About</Link>
         <Link to="/pricing">Pricing</Link>
-        <Link to="/review">Review</Link> {/* 👈 هاي */}
+        <Link to="/review">Review</Link>
+
+      {/* زر الخروج */}
+        <ExitModal
+          onConfirm={() => {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.replace("https://www.google.com");
+          }}
+        />
       </nav>
     </header>
   );

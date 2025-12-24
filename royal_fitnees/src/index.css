@@ -677,68 +677,84 @@ span {
 
 .rating i {
     font-size: 2rem;
-    color: #555; /* لون النجمة الفارغة */
+    color: #555; 
 }
 
 .rating .bxs-star {
-    color: gold; /* لون النجمة المملوءة */
+    color: gold; 
 }
 /*كبسة خروج من الموقع*/
 
 .exit-btn {
-  padding: 14px 24px;
-  font-size: 16px;
+  padding: 10px 18px;
   border: none;
-  border-radius: 8px;
-  background-color: #c62828;
-  color: white;
+  border-radius: 10px;
+  background: #c62828;
+  color: #fff;
   cursor: pointer;
+
+  
+  position: static;
 }
 
-.exit-btn:hover {
-  background-color: #b71c1c;
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
-.modal {
-  display: none;
+.exit-btn {
+  margin-left: 40px; 
+}
+
+.exit-modal {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
+  display: grid;
+  place-items: center;
+  z-index: 999999;
 }
 
-.modal-content {
-  background: white;
-  padding: 24px;
-  border-radius: 10px;
-  width: 320px;
-  text-align: center;
+.exit-modal__content {
+  width: min(520px, 92vw);
+  background: #fff;
+  color: #111;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+   font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+  transform: none;
 }
 
-.modal-actions {
-  margin-top: 20px;
+.exit-modal__actions {
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 14px;
 }
 
-.modal-actions button {
-  padding: 10px 16px;
+.exit-modal__actions .yes {
+  background: #c62828;
+  color: #fff;
   border: none;
-  border-radius: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
   cursor: pointer;
-  font-size: 14px;
 }
 
-.modal-actions .yes {
-  background-color: #c62828;
-  color: white;
+.exit-modal__actions .no {
+  background: #e0e0e0;
+  color: #111;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.modal-actions .no {
-  background-color: #ccc;
-}
+
 
 
 /* ==================== MY PAGES ONLY - RESPONSIVE (About, Pricing, Join Us) ==================== */

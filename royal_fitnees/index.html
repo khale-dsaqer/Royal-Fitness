@@ -10,39 +10,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <button id="exitSite" class="exit-btn">close site</button>
+    
 
-<!-- نافذة التأكيد -->
-<div id="confirmModal" class="modal">
-  <div class="modal-content">
-    <h3> yes, close</h3>
-    <p>Are you sure you want to close site?</p>
-
-    <div class="modal-actions">
-      <button id="confirmExit" class="yes"> Yes, close</button>
-      <button id="cancelExit" class="no">No, i want to stay</button>
-    </div>
-  </div>
-</div>
-<script>
-  const exitBtn = document.getElementById("exitSite");
-  const modal = document.getElementById("confirmModal");
-  const confirmExit = document.getElementById("confirmExit");
-  const cancelExit = document.getElementById("cancelExit");
-
-  exitBtn.addEventListener("click", () => {
-    modal.style.display = "flex";
-  });
-
-  cancelExit.addEventListener("click", () => {
-    modal.style.display = "none";
-  });
-
-  confirmExit.addEventListener("click", () => {
-    localStorage.clear();
-    sessionStorage.clear();
-    window.location.replace("https://www.google.com");
-  });
-</script>
-  </body>
-</html>
