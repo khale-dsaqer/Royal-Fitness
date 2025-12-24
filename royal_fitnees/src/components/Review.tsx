@@ -1,5 +1,3 @@
-import React from "react";
-
 type ReviewItem = {
   name: string;
   image: string;
