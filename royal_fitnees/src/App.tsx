@@ -8,6 +8,7 @@ import Pricing from "./components/Pricing";
 import Review from "./components/Review";
 import Register  from "./components/Register";
 import JoinUs from "./components/JoinUs";
+import Footer from "./components/Footer";
 export default function App() {
   return (
     <Routes>
@@ -61,6 +62,7 @@ export default function App() {
           <>
             <Navbar />
             <Review />
+            <Footer />
           </>
         }
       />

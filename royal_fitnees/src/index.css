@@ -675,11 +675,14 @@ span {
     text-align: center;
 }
 
-#Star {
-    color: gold;
+.rating i {
     font-size: 2rem;
+    color: #555; /* لون النجمة الفارغة */
 }
 
+.rating .bxs-star {
+    color: gold; /* لون النجمة المملوءة */
+}
 /*كبسة خروج من الموقع*/
 
 .exit-btn {
